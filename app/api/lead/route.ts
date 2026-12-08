@@ -48,6 +48,7 @@ export async function POST(request: Request) {
     const webhookUrl = process.env.APPS_SCRIPT_WEBHOOK_URL;
 
     if (!webhookUrl) {
+      console.warn("[arka-lead] configuration_missing");
       return NextResponse.json(
         { ok: false, message: "Webhook no configurado. Puedes escribirnos directamente por WhatsApp." },
         { status: 500 }
@@ -106,6 +107,7 @@ export async function POST(request: Request) {
     }).finally(() => clearTimeout(timeout));
 
     if (!response.ok) {
+      console.warn("[arka-lead] upstream_http", response.status);
       return NextResponse.json(
         { ok: false, message: "No pudimos registrar la solicitud en este momento." },
         { status: 502 }
@@ -115,6 +117,7 @@ export async function POST(request: Request) {
     return NextResponse.json({ ok: true, message: "Lead registrado correctamente." });
   } catch (error) {
     const isAbort = error instanceof Error && error.name === "AbortError";
+    console.warn("[arka-lead]", isAbort ? "upstream_timeout" : "request_failure");
 
     return NextResponse.json(
       {
