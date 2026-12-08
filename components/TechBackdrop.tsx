@@ -7,6 +7,12 @@ export function TechBackdrop() {
       <div className="tech-comet tech-comet-d" />
       <div className="tech-comet tech-comet-e" />
       <div className="tech-comet tech-comet-f" />
+      <div className="tech-comet arka-comet-plus arka-comet-a" />
+      <div className="tech-comet arka-comet-plus arka-comet-b" />
+      <div className="tech-comet arka-comet-plus arka-comet-c" />
+      <div className="tech-comet arka-comet-plus arka-comet-d" />
+      <div className="tech-comet arka-comet-plus arka-comet-e" />
+      <div className="tech-comet arka-comet-plus arka-comet-f" />
     </div>
   );
 }

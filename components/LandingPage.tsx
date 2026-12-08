@@ -24,6 +24,7 @@ import { SectionHeading } from "./SectionHeading";
 import { SectionNav } from "./SectionNav";
 import type { NavSection } from "./SectionNav";
 import { TechBackdrop } from "./TechBackdrop";
+import { HeroPhotos, ProjectsGallery, RegularizationPhotos, CustomerReviews } from "./PortfolioMedia";
 import { trackEvent } from "@/lib/analytics";
 import { INSTAGRAM_URL, WHATSAPP_NUMBER } from "@/lib/constants";
 import { buildWhatsappUrl } from "@/lib/whatsapp";
@@ -42,7 +43,7 @@ const serviceCategories = [
     id: "instalaciones-electricas",
     title: "Instalaciones Eléctricas",
     analyticsCategory: "instalaciones_electricas",
-    copy: "Revisión, normalización e instalación de puntos, tableros y circuitos, incluyendo normalizaciones con certificación TE1/SEC.",
+    copy: "Revisión, normalización e instalación de puntos, tableros y circuitos. Coordinamos la declaración TE1 cuando corresponde.",
     icon: PlugZap,
     items: ["Electricidad domiciliaria y comercial", "Normalización eléctrica y tableros"]
   },
@@ -64,7 +65,7 @@ const serviceCategories = [
   }
 ];
 
-const coverageZones = ["Providencia", "Bilbao", "Cerro Colorado", "Pudahuel"];
+const coverageZones = ["Buin", "Calera de Tango", "Cerrillos", "Independencia", "La Florida", "La Reina", "Lampa", "Las Condes", "Melipilla", "Providencia", "Pudahuel", "Puente Alto", "San Bernardo"];
 
 const COMPANY_EMAIL = "arkanovaspa@gmail.com";
 
@@ -82,13 +83,8 @@ const howWeWorkSteps = [
 const team = [
   {
     name: "Alejandro Astete",
-    role: "Gestión, planificación y especialidad eléctrica",
-    copy: "Encargado de planificación, control financiero interno, documentación, presupuestos y apoyo técnico en soluciones eléctricas."
-  },
-  {
-    name: "Rodrigo Montecinos",
-    role: "Ejecución en terreno, arquitectura y coordinación de proveedores",
-    copy: "Encargado de la ejecución de obras, coordinación en terreno, apoyo arquitectónico, contacto con proveedores y control operativo de los proyectos."
+    role: "Fundador y coordinador de obra · Especialidad eléctrica",
+    copy: "Te acompaña desde la visita técnica y el presupuesto hasta la ejecución y la entrega. Coordina a los especialistas que necesita cada trabajo."
   }
 ];
 
@@ -185,7 +181,7 @@ function Hero({ isActive, whatsappUrl, onNavigate }: SectionProps & { whatsappUr
       <div className="absolute -right-24 top-28 h-72 w-72 rounded-full border border-gold/25 sm:h-96 sm:w-96" />
       <div className="absolute bottom-16 right-4 hidden h-72 w-72 rotate-45 rounded-[3rem] border border-gold/20 bg-white/[0.03] lg:block" />
       <Container className="relative flex min-h-[92svh] flex-col justify-center py-5 sm:py-7">
-        <div className="corner-accent w-full max-w-[22rem] p-4 pb-8 sm:max-w-3xl sm:p-6">
+        <div className="corner-accent w-full max-w-[22rem] p-4 pb-8 sm:max-w-3xl sm:p-6 lg:max-w-[61%]">
           <p className="flex items-center gap-2 font-mono text-xs uppercase tracking-[0.16em] text-gold-light sm:text-sm">
             <span className="text-gold" aria-hidden="true">
               {"//"}
@@ -228,6 +224,7 @@ function Hero({ isActive, whatsappUrl, onNavigate }: SectionProps & { whatsappUr
           </div>
         </div>
       </Container>
+      <HeroPhotos isActive={isActive} />
       <div className="absolute bottom-0 left-0 right-0 h-16 bg-gradient-to-t from-soft to-transparent" />
     </section>
   );
@@ -235,6 +232,9 @@ function Hero({ isActive, whatsappUrl, onNavigate }: SectionProps & { whatsappUr
 
 function Services({ isActive }: SectionProps) {
   const ref = useSectionFocus(isActive);
+  const regularizacionUrl = buildWhatsappUrl(
+    "Hola, quiero solicitar una visita de regularización eléctrica con Arkanova. La comuna es: "
+  );
   return (
     <section
       id="servicios"
@@ -290,6 +290,31 @@ function Services({ isActive }: SectionProps) {
             );
           })}
         </div>
+        <article className="mt-8 rounded-xl border border-slate-200 bg-white p-6 shadow-sm sm:p-8">
+          <span className="text-xs font-semibold uppercase tracking-wide text-gold-ink">
+            Para administradores de edificios
+          </span>
+          <h3 className="mt-2 font-display text-2xl font-semibold text-ink">
+            Diagnóstico y regularización eléctrica
+          </h3>
+          <p className="mt-3 max-w-2xl text-sm leading-6 text-slate-600">
+            En Providencia y el sector oriente de Santiago, revisamos tableros, protecciones y circuitos en
+            terreno. Te entregamos un presupuesto con las correcciones por partida y coordinamos la declaración
+            TE1 con un instalador autorizado por la SEC cuando corresponde.
+          </p>
+          <RegularizationPhotos />
+          <a
+            href={regularizacionUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            onClick={() => trackEvent("whatsapp_click", { location: "ficha_regularizacion", category: "instalaciones_electricas" })}
+            className="mt-5 inline-flex min-h-11 items-center justify-center gap-2 rounded-md bg-navy px-4 py-2 text-sm font-semibold text-white hover:bg-ink"
+          >
+            <MessageCircle className="h-4 w-4 shrink-0" aria-hidden="true" />
+            Solicitar visita de regularización por WhatsApp
+          </a>
+        </article>
+        <ProjectsGallery />
       </Container>
     </section>
   );
@@ -315,7 +340,7 @@ function ComoTrabajamos({ isActive }: SectionProps) {
         <div className="mt-7">
           <p className="flex items-center gap-2 text-sm font-semibold text-ink">
             <MapPin className="h-4 w-4 text-gold-ink" aria-hidden="true" />
-            Algunas zonas donde atendemos
+            Zonas donde hemos cotizado
           </p>
           <ul className="mt-3 flex flex-wrap gap-2">
             {coverageZones.map((zone) => (
@@ -324,9 +349,13 @@ function ComoTrabajamos({ isActive }: SectionProps) {
               </li>
             ))}
           </ul>
-          <p className="mt-2 text-sm text-slate-600">Y otras comunas de Santiago y la Región Metropolitana.</p>
+          <p className="mt-2 text-sm text-slate-600">Estas son comunas de la Región Metropolitana donde hemos cotizado. Si estás en otra comuna, consúltanos.</p>
         </div>
 
+        <div className="mt-5 rounded-lg border border-gold/25 bg-gold/5 p-4">
+          <h3 className="font-semibold text-navy">Proyectos fuera de la Región Metropolitana</h3>
+          <p className="mt-1 text-sm text-slate-600">También hemos realizado trabajos en Rancagua y Viña del Mar. Si tu proyecto es fuera de la RM, evaluamos el alcance y los traslados para cotizarlo caso a caso.</p>
+        </div>
         <div className="mt-9 grid gap-4 md:grid-cols-4">
           {howWeWorkSteps.map((step, index) => {
             const Icon = step.icon;
@@ -360,10 +389,10 @@ function Team({ isActive }: SectionProps) {
         <div className="grid gap-8 lg:grid-cols-[0.9fr_1.1fr] lg:items-start">
           <SectionHeading
             eyebrow="Equipo"
-            title="Quiénes están detrás de Arkanova"
+            title="Quién está detrás de Arkanova"
             description="Planificación, ejecución en terreno y apoyo técnico bajo la misma coordinación."
           />
-          <div className="grid gap-4 sm:grid-cols-2">
+          <div>
             {team.map((member) => (
               <article key={member.name} className="rounded-lg border border-slate-200 bg-white p-5 shadow-sm">
                 <div className="grid h-11 w-11 place-items-center rounded-full bg-gold/10 text-gold-ink ring-1 ring-gold/20">
@@ -401,6 +430,7 @@ function Faq({ isActive }: SectionProps) {
             </article>
           ))}
         </div>
+        <CustomerReviews />
       </Container>
     </section>
   );
